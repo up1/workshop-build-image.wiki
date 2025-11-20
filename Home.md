@@ -110,7 +110,7 @@ $docker compose down
 $docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image --severity CRITICAL,HIGH my-app:latest
 
 
-$docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image --exit-code 0 --no-progress --report summary --severity CRITICAL,HIGH my-app:latest
+$docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image --exit-code 0 --no-progress --severity CRITICAL,HIGH my-app:latest
 ```
 
 
