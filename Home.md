@@ -46,5 +46,14 @@ $docker-compose up -d
 
 Access to UI = http://localhost:8080
 
+### Generate SBOM file for Golang project
+* https://github.com/CycloneDX/cyclonedx-gomod
+
+```
+$docker compose up sbom_generator_go --abort-on-container-exit
+```
+
+
+
 
 
