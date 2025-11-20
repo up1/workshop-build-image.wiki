@@ -104,6 +104,15 @@ $docker compose up ui_test --abort-on-container-exit --build
 $docker compose down
 ```
 
+## 6. Scan image with [Trivy](https://trivy.dev/)
+
+```
+$docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image --severity CRITICAL,HIGH my-app:latest
+
+
+$docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image --exit-code 0 --no-progress --report summary --severity CRITICAL,HIGH my-app:latest
+```
+
 
 
 
