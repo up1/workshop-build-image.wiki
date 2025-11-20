@@ -1,19 +1,6 @@
 # Pipeline workshop with Jenkins
 
-
-## 1. Generate SBOM file and upload to [Dependency track server](https://dependencytrack.org/)
-
-Install Dependency track
-```
-$curl -LO https://dependencytrack.org/docker-compose.yml
-$docker-compose up -d
-```
-
-Access to UI = http://localhost:8080
-
-
-
-## 2. Scan code with [SonarQube](https://docs.sonarsource.com/sonarqube-server/server-installation/introduction)
+## 1. Scan code with [SonarQube](https://docs.sonarsource.com/sonarqube-server/server-installation/introduction)
 
 Install SonarQube server with Docker
 ```
@@ -35,4 +22,23 @@ $docker compose up sonarscanner_reactjs --abort-on-container-exit
 
 $docker compose up sonarscanner_go --abort-on-container-exit
 ```
+
+Run with nohub
+```
+sh 'nohup ./sonarscanner_reactjs.sh > /dev/null 2>&1 &'
+
+sh 'nohup ./sonarscanner_go.sh > /dev/null 2>&1 &'
+```
+
+## 2. Generate SBOM file and upload to [Dependency track server](https://dependencytrack.org/)
+
+Install Dependency track
+```
+$curl -LO https://dependencytrack.org/docker-compose.yml
+$docker-compose up -d
+```
+
+Access to UI = http://localhost:8080
+
+
 
