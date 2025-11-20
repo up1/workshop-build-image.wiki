@@ -77,5 +77,21 @@ $curl -X "POST" "http://146.190.99.74:8081/api/v1/bom" \
      -F "bom=@./demo01/sbom-reactjs.json"
 ```
 
+## 4. API testing with Postman and [newman](https://www.npmjs.com/package/newman)
+
+```
+# Start Go project
+$docker compose up -d go
+
+# Testing
+$docker compose up api_test --abort-on-container-exit --build
+
+# Delete all containers
+$docker compose down
+```
+
+
+
+
 
 
