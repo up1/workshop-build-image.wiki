@@ -155,7 +155,6 @@ pipeline {
                 sh '''
                     cd demo02
                     go fmt
-                    go mod tidy
                     go test -v ./...
                 '''
             }
