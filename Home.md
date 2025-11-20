@@ -52,6 +52,15 @@ Access to UI = http://localhost:8080
 ```
 $docker compose up sbom_generator_go --abort-on-container-exit
 ```
+Output in file `./demo02/sbom-go.json`
+
+### Generate SBOM file for ReactJS project
+* https://github.com/CycloneDX/cyclonedx-node-npm
+
+```
+$docker compose up sbom_generator_reactjs --abort-on-container-exit
+```
+Output in file `./demo01/sbom-reactjs.json`
 
 
 
