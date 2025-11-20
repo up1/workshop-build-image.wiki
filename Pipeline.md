@@ -154,8 +154,7 @@ pipeline {
             steps {
                 sh '''
                     cd demo02
-                    go fmt
-                    go test -v ./...
+                    docker image build -t test:1 -f Dockerfile-test . --no-cache
                 '''
             }
         }
@@ -185,4 +184,5 @@ pipeline {
         }
     }
 }
+
 ```
