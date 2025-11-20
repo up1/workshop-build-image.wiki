@@ -1,5 +1,38 @@
 # Pipeline workshop with Jenkins
 
 
-## 1. Generate SBOM file and upload to Dependency track server
+## 1. Generate SBOM file and upload to [Dependency track server](https://dependencytrack.org/)
+
+Install Dependency track
+```
+$curl -LO https://dependencytrack.org/docker-compose.yml
+$docker-compose up -d
+```
+
+Access to UI = http://localhost:8080
+
+
+
+## 2. Scan code with [SonarQube](https://docs.sonarsource.com/sonarqube-server/server-installation/introduction)
+
+Install SonarQube server with Docker
+```
+# Linux OS
+$sysctl -w vm.max_map_count=524288
+$sysctl -w fs.file-max=131072
+$ulimit -n 131072
+$ulimit -u 8192
+
+# Create container
+$docker container run -d -p 9000:9000 sonarqube:community
+```
+
+Access to UI = http://localhost:9000
+
+Try to scan code
+```
+$docker compose up sonarscanner_reactjs --abort-on-container-exit
+
+$docker compose up sonarscanner_go --abort-on-container-exit
+```
 
