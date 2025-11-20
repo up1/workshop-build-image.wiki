@@ -90,6 +90,20 @@ $docker compose up api_test --abort-on-container-exit --build
 $docker compose down
 ```
 
+## 5. UI testing with [Playwright](https://playwright.dev/docs/docker)
+* 2-3 GB !!
+
+```
+# Start ReactJS project
+$docker compose up -d reactjs
+
+# Testing
+$docker compose up ui_test --abort-on-container-exit --build
+
+# Delete all containers
+$docker compose down
+```
+
 
 
 
