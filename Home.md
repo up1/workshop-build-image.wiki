@@ -22,12 +22,18 @@ $docker compose up sonarscanner_reactjs --abort-on-container-exit
 
 $docker compose up sonarscanner_go --abort-on-container-exit
 ```
+### Run in Jenkins pipeline 
 
 Run with nohub
 ```
 sh 'nohup ./sonarscanner_reactjs.sh > /dev/null 2>&1 &'
 
 sh 'nohup ./sonarscanner_go.sh > /dev/null 2>&1 &'
+```
+
+Or build job with no-wait
+```
+build job: 'MyAsyncJob', wait: false
 ```
 
 ## 2. Generate SBOM file and upload to [Dependency track server](https://dependencytrack.org/)
