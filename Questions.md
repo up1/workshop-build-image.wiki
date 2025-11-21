@@ -101,6 +101,7 @@ spec:
 ```
 
 ## 2. Pod QoS
+* https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/
 ```
         apiVersion: v1
         kind: Pod
