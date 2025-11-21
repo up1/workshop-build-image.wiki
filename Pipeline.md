@@ -186,3 +186,42 @@ pipeline {
 }
 
 ```
+
+## Step 7 :: UI testing with Playwright
+```
+pipeline {
+    agent {
+        label 'docker01'
+    }
+
+
+    stages {
+        stage('Detect changes') {
+            steps {
+                git branch: 'main', url: 'https://github.com/up1/workshop-build-image.git'
+            }
+        }
+        stage('Start ReactJS') {
+            steps {
+                sh '''
+                    docker compose down
+                    docker compose up -d reactjs --build
+                '''
+            }
+        }
+        stage('Run UI Test') {
+            steps {
+                sh '''
+                    docker compose up ui_test --abort-on-container-exit --build
+                '''
+            }
+        }
+    }
+    post {
+        always {
+            sh 'docker compose down'
+            junit 'ui_test/*.xml'
+        }
+    }
+}
+```
