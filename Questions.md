@@ -99,3 +99,22 @@ spec:
         requests:
           storage: 5Gi # Define the size of your requested persistent volume
 ```
+
+## 2. Pod QoS
+```
+        apiVersion: v1
+        kind: Pod
+        metadata:
+          name: guaranteed-pod
+        spec:
+          containers:
+          - name: my-container
+            image: nginx
+            resources:
+              requests:
+                memory: "256Mi"
+                cpu: "500m"
+              limits:
+                memory: "256Mi"
+                cpu: "500m"
+```
